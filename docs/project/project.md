@@ -182,7 +182,17 @@ OpenAI was used in the process of formatting the NBA stats. The exact model name
 
 ### A.2 Web Application Screenshots
 
-![SPORTSSTATS Web Application Dashboard](images/app-home.png)
+**Dashboard Overview (Top View)**
+
+![Dashboard Overview (Top View)](images/app-home.png)
+
+**Full Web Application View (Controls, Charts, and Evaluation)**
+
+![Full Web Application View (Controls, Charts, and Evaluation)](images/app-full.png)
+
+**Live JSON API Endpoint (`/api/options`)**
+
+![Live JSON API Endpoint (`/api/options`)](images/app-api.png)
 
 ### A.3 Linked Evidence & Architecture Pages on This Site
 
