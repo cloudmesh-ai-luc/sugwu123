@@ -2,8 +2,6 @@
 
 * Sydel Ugwu 
 * COMP 388 
-* Midterm progress report 
-* October 15, 2026
 
 **Cloud choices:** Multipass, Jetstream2 (OpenStack), and Amazon (AWS).
 
