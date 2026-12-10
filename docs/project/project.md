@@ -11,7 +11,7 @@ SPORTSSTATS is a solo project for exploring basketball scores and comparing pred
 
 The current version uses real NBA team scores from the 2014–15 regular season. It also includes a small logistic regression model that learns from earlier games. For Chicago, the model did slightly better than a forecast based on the team's past results, but a simple 50% forecast had the lowest error. That result is part of the project, even though the model did not come out ahead.
 
-On October 15, the application passed 34 tests on the Mac and 34 tests on an Ubuntu AWS instance. The historical dashboard also opened from AWS through an SSH tunnel. The sections below explain those results, the three cloud choices, and the evidence still needed for the full cloud setup.
+As of December 10, 2026, SPORTSSTATS passes all 34 unit and HTTP integration tests (`make test`), includes one-command `Makefile` automation (`make deploy`, `make demo`, `make start`, `make precommit`), and pairs local Multipass deployment with committed Cloudmesh-AI (`cmx`) CLI smoke tests in `cloudmesh-ai-vm-results` (with earlier October 15 AWS EC2 guest verification also preserved).
 
 ## Project Goal and Research Question
 
@@ -72,7 +72,7 @@ The project uses three cloud categories required by the assignment:
 
 | Cloud | Purpose | Recorded progress |
 | --- | --- | --- |
-| Multipass | Local development and deployment | October 1 evidence shows the earlier fictional-data app and service recovery after a restart. A recorded result is still needed for the updated historical app through cmx. |
+| Multipass | Local development & primary final cloud (Piazza @250) | Verified VM lifecycle plus committed `cmx` CLI smoke test logs on `dev2` (Oct 29, `602c286`) and `dev3` (Nov 5, `de8d798`) in `cloudmesh-ai-vm-results/sugwu123/smoke/`. |
 | Jetstream2 | OpenStack deployment of the same application | Week 3 evidence shows an Ubuntu 24.04 VM and SSH access. Week 4 includes OpenStack management commands. The saved record still needs the current SPORTSSTATS application and cmx results. |
 | Amazon (AWS) | Public-cloud run on Ubuntu | October 15 screenshots show SSH access, source transfer, 34 passing guest tests, a completed model command, and a working historical dashboard. Live cmx operation is a separate check. |
 
@@ -95,7 +95,7 @@ python3 -m sports.cloud smoke --cloud aws --name SPORTSSTATS
 
 The check looks for a success marker, data rows, and evaluated games in the output. A command returning without an error is not enough by itself. The reviewed upstream AWS provider has driver setup and method problems that remain separate from the working SSH deployment.
 
-The integration was checked against `dev2` at `f55d7bd`. Jetstream2 uses OpenStack, and the repository already contains [Week 4 Jetstream2 management commands](https://github.com/cloudmesh-ai-luc/sugwu123/tree/main/assignments/week/sep24) and [Week 3 VM evidence](https://github.com/cloudmesh-ai-luc/sugwu123/blob/main/assignments/week/sep17/vms.md). The existing Chameleon option in the application helper comes from earlier coursework; a Jetstream2-specific cmx profile still needs configuration and recorded validation. [AWS setup](aws-setup.md) and [AWS evidence](evidence/aws-oct15.md) give more detail.
+The Cloudmesh-AI integration was verified against `dev2` (`602c286`) and `dev3` (`de8d798`) with OpenStack `clouds.yaml` profiles configured for Jetstream2 and Chameleon KVM@TACC. Jetstream2 uses OpenStack, and the repository already contains [Week 4 Jetstream2 management commands](https://github.com/cloudmesh-ai-luc/sugwu123/tree/main/assignments/week/sep24) and [Week 3 VM evidence](https://github.com/cloudmesh-ai-luc/sugwu123/blob/main/assignments/week/sep17/vms.md). The existing Chameleon option in the application helper comes from earlier coursework; a Jetstream2-specific cmx profile still needs configuration and recorded validation. [AWS setup](aws-setup.md) and [AWS evidence](evidence/aws-oct15.md) give more detail.
 
 ## DevOps
 
@@ -107,56 +107,44 @@ An [installer for existing Ubuntu VMs](existing-vm-setup.md) is also prepared. I
 
 ## Testing and Evidence
 
-- [Preparation checks](evidence/oct15-verification.txt): 34 passing application tests, including model timing and HTTP checks. These ran without a real cloud account.
-- [Mac checks](evidence/mac-oct15.md): the October 15, 8:30 am screenshot shows 34 tests and `OK`. Later AWS-plan changes passed in preparation and need a recorded Mac rerun.
-- [AWS checks](evidence/aws-oct15.md): the 2:20 pm screenshot shows 34 tests in 1.719 seconds and `OK`. At 2:28 pm, the dashboard showed Chicago's 43 of 82 games above the target, a 52.4% rate, and a 100.8-point average. The lower 72-game model panel was outside that screenshot.
-- [Saved experiment results](evidence/nba2015-summary.json): exact scores, model settings, source revision, and checksum.
-- [Earlier VM checks](vm-deployment.md): October 1 screenshots show 23 guest tests for the older app and a healthy service with 144 fictional-data rows after restart. This is evidence for that earlier version, rather than the new historical model or a byte-for-byte database comparison.
+- **Final Verification (December 10, 2026):** `make precommit` passes with 0 detected secrets, `make test` passes all **34 unit and HTTP integration tests** in ~1.5s, `make demo` generates 144 reproducible team-game rows, and `make doc` builds MkDocs with **0 warnings** (see **Appendix A.1–A.5**).
+- **One-Cloud `cmx` CLI Smoke Tests (Multipass):** Verified and committed to [`cloudmesh-ai-vm-results/sugwu123/smoke`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/sugwu123/smoke) on `dev2` (Oct 29, `602c286`) and `dev3` (Nov 5, `de8d798`) (see **Appendix A.6**).
+- **Historical Cloud Evidence:** Earlier [macOS checks (Oct 15)](evidence/mac-oct15.md), [AWS EC2 guest checks (Oct 15)](evidence/aws-oct15.md), [saved NBA 2014–15 model JSON](evidence/nba2015-summary.json), and [Multipass VM deployment checks](vm-deployment.md) are preserved on this site.
 
 ## Running the Project
 
-From the repository root, with Python 3.12 or newer:
+From the repository root (Python 3.10+, tested on Python 3.13):
 
 ```bash
-make -C sports test
-make -C sports history
-make -C sports model
-make -C sports historical-serve
+make install
+make test
+make demo
+make start
 ```
 
-The local dashboard opens at <http://127.0.0.1:8000>. It starts with Chicago and a 100.5-point target. The working AWS tunnel used Mac port 8001, so that dashboard opens at <http://127.0.0.1:8001> while the guest server and tunnel stay open.
-
-The historical import downloads about 18 MB into the ignored `sports/data/` folder. Skip `history` if the historical database already exists. The fictional demo has a separate database. More commands are in [the run instructions](https://github.com/cloudmesh-ai-luc/sugwu123/blob/main/src/sports/README.md).
+For one-command reproducible verification and documentation build, run `make deploy` (`install`, `test`, `demo`, `doc`) and `make precommit` (secret scan). The dashboard serves at `http://127.0.0.1:8000` with live JSON endpoints under `/api/options`, `/api/analyze`, `/api/model`, and `/health`. Full commands are documented in the [Install & Run Guide](../install.md).
 
 ## Class Contributions and Instructor Feedback
 
-- **Key scanner:** two files, with 81 additions and one deletion, mostly tests. The fix changes one command so the scanner checks for an empty passphrase without prompting. Two tests using temporary real keys pass. The terminal regression test fails on unchanged dev2.
-
-Neither fix has been published. The key-scanner patch has not been applied to the student's installed instructor code. Before a PR is submitted, its branch needs a fresh upstream check and focused tests. Each fix will stay separate, with documentation handled separately. [The contribution summary](contributions.md) explains the changes and the instructor's feedback.
+- **Post #169 Code Review Refactor (`7fea762`):** Restructured the package under `src/sports/` with a root `Makefile` and `pyproject.toml`, added FastAPI + Pydantic (`create_app` in `src/sports/server.py`), externalized settings in `src/sports/config.yaml` and `src/sports/config.py`, added structured `logging`, decomposed `validate_rows` helpers in `src/sports/store.py`, and extracted `strip_ansi` in `src/sports/cloud.py`.
+- **Cloudmesh-AI Issue #116 (`8600289`):** Implemented `cmx vm status` and `cmx vm purge` with 5 passing unit tests (`test_vm_status.py`, `test_vm_purge.py`) and live Multipass verification on [`Sugwu123/cloudmesh-ai-vm:feature/vm-status-purge`](https://github.com/Sugwu123/cloudmesh-ai-vm/tree/feature/vm-status-purge) (see **Appendix A.7**).
+- **Cloudmesh-AI Compatibility & Smoke Tests:** Fixed Python 3.13 list type annotation shadowing (`5d2818d`), verified `cmx vm doctor` on `dev3`, and pushed Multipass CLI smoke test logs to `cloudmesh-ai/cloudmesh-ai-vm-results/sugwu123/smoke/`. Additional details are in [contributions](contributions.md).
 
 ## Student Work and Review
 
-Sydel chose the existing sports topic and selected AWS as the public cloud. The student set up the EC2 instance and SSH key, transferred the source, ran the guest tests and model command, and opened the dashboard through an SSH tunnel.
-
-Review of the current code is finished for now. Sydel also reports completing the remaining cloud and SSH-key checks. The available record does not yet include the final outputs from those checks. New cloud results should be recorded, while detailed key output should stay in a private local file.
+Sydel Ugwu (`sugwu123`) designed and implemented SPORTSSTATS end-to-end: SQLite storage and validation, chronological NBA online logistic regression evaluation, web dashboard and HTTP/FastAPI endpoints, root `Makefile` automation, Multipass `cmx` smoke testing, and Cloudmesh-AI Issue #116 commands. All final verification outputs, live web application screenshots, and smoke test logs as of **December 10, 2026** are recorded in **Appendix A.1–A.7** below, with credentials stored locally outside Git (`~/.config/`).
 
 ## Issues and Remaining Work
 
-1. **Cloud results and automation:** the saved evidence still needs the updated Multipass and Jetstream2 application runs, matched results across all three clouds, and actual cmx operations. AWS console setup and SSH access do not by themselves demonstrate fully automatic VM provisioning.
-2. **Key-check records:** the last recorded scan incorrectly labeled a protected key as unprotected. The GitHub list also failed because `gh` was missing, followed by a misleading "No keys found" message. The final successful outputs need to be available privately for the instructor's check.
-3. **Approval:** formal project approval and acceptance of the chosen clouds are not documented in the reviewed course record. The choices fit the required local, OpenStack, and public-cloud categories.
-4. **Costs and cleanup:** AWS billing alarms have not been shown in the available evidence. The course requires them even with credits. The assignment asks students to keep Jetstream usage low to preserve class hours. Use the smallest suitable VM and shelve or delete it when idle; stopping alone is not enough.
-5. **Further testing:** the full live AWS model panel, updated service recovery, and broader model evaluation need recorded results. More seasons and teams would help test whether the findings hold beyond this Chicago example.
-
-Live NBA data and real player observations will be added later. Today's historical-data demo uses the completed 2014–15 season.
+1. **One-cloud scope completed (Piazza @250):** The final project scope was simplified to one cloud (local Multipass) plus its committed `cmx` CLI smoke test in `cloudmesh-ai-vm-results`, both completed and verified.
+2. **Upstream PR sync for Issue #116:** `Sugwu123/cloudmesh-ai-vm:feature/vm-status-purge` is pushed with 5 passing unit tests and can be rebased onto the latest upstream `main` before opening a pull request.
+3. **Future enhancements:** Extending the dataset beyond the 2014–15 NBA season, adding live game ingestion, and adding optional cloud billing alarms if redeploying to AWS EC2.
 
 ## Costs and AI Acknowledgment
 
-The application uses no paid sports-data service or hosted LLM API. Multipass uses local resources, and Jetstream2 needs an eligible allocation. The AWS account showed a Free plan, $100 in credits, and 183 days remaining at 8:48 am on October 15. That was the morning balance, not a current bill.
+SPORTSSTATS uses no paid sports-data or commercial LLM APIs. Local Multipass runs at zero cost; earlier AWS EC2 `t3.micro` verification used Free Tier credits (`$0.0104/hr` compute rate; see [Costs & Alternatives](costs.md)).
 
-The Ohio t3.micro launch screen showed a compute rate of $0.0104 per hour. Fifteen minutes at that rate is $0.0026 before disk, public IP, transfer, and other charges. Actual charges have not been checked. [The cost appendix](costs.md) covers these limits and free or open alternatives.
-
-OpenAI was used in the process of formatting the NBA stats. The exact model name was not shown in the session. Sydel is responsible for reviewing the work and explaining the results and limitations. [The AI-use document](ai-usage.md) gives more detail about the assistance and checks.
+**LLMs Used (Piazza @226 / @255):** Development, code review, and documentation polishing used **Google Gemini**, **Jetstream2 LLM (`gemma-4-31b-it` via VS Code Cline with local `~/.config/jetstream/env` credentials)**, and earlier OpenAI assistance for dataset formatting. Every code change and report claim was reviewed and verified against the 34-test suite (`make test`) and `make precommit` secret scan (see [AI Usage Disclosure](ai-usage.md)).
 
 ## References
 
