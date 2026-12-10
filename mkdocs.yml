@@ -27,7 +27,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Install & Run: README.md
+  - Install & Run: install.md
   - Status: status.md
   - Project:
       - Progress Report: project/project.md
@@ -43,3 +43,6 @@ nav:
       - VM Deployment: project/vm-deployment.md
       - Evidence (Mac Oct 15): project/evidence/mac-oct15.md
       - Evidence (AWS Oct 15): project/evidence/aws-oct15.md
+
+exclude_docs: |
+  README.md
