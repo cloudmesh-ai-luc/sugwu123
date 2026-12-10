@@ -1,4 +1,24 @@
-## Status & Weekly Work Log — Sydel Ugwu (`sugwu123`)
+## Status & Weekly Work Log - Sydel Ugwu (`sugwu123`)
+
+### cloudmesh-ai-vm Progress (Piazza @240)
+- **due Thus Nov 19/26:** Implemented `cmx vm status` and `cmx vm purge` (Issue #116, 5 unit tests) on [`Sugwu123/cloudmesh-ai-vm:feature/vm-status-purge`](https://github.com/Sugwu123/cloudmesh-ai-vm/tree/feature/vm-status-purge); configured Jetstream2 and Chameleon KVM@TACC OpenStack `clouds.yaml`; verified local Multipass lifecycle.
+- **due Thus Dec 03:** Verified one-cloud Multipass `cmx` CLI smoke test logs committed in [`cloudmesh-ai-vm-results/sugwu123/smoke`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/sugwu123/smoke) (commits `602c286`, `de8d798`); verified prior AWS EC2 guest deployment.
+- **due Thus Dec 10:** Claimed 5:45 PM CST presentation slot in [`presentations.md`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/blob/main/presentations.md); finalized `docs/README.md`, `Makefile` (`deploy`, `start`, `precommit`), LLM disclosure, and `docs/project/project.md` Appendix & Cloudmesh-AI citations.
+
+### [week/dec10](week/dec10/README.md)
+- Claimed 5:45 PM CST (6:45 PM EST) final presentation slot and finalized walkthrough materials.
+- Updated `docs/project/project.md` with Cloudmesh-AI references and post-References Appendix.
+- Added `make deploy`, `make start`, and `make precommit` targets and verified `make test` + `make doc`.
+
+### [week/dec3](week/dec3/README.md)
+- Confirmed one-cloud final project scope and Multipass `cmx` smoke test evidence in `cloudmesh-ai-vm-results/sugwu123/smoke/`.
+- Documented LLM tools used (Google Gemini and Jetstream2 `gemma-4-31b-it` via VS Code Cline).
+
+### [week/nov26](week/nov26/README.md)
+- Updated `cloudmesh-ai-vm` progress across local Multipass, Chameleon/Jetstream, and AWS EC2 with Issue #116 and smoke test links.
+
+### [week/nov19](week/nov19/README.md)
+- Added `docs/README.md` install/run guide, reproducible `Makefile` targets, and one-cloud simplification updates.
 
 ### [week/nov12](week/nov12/README.md)
 - Implemented and verified `cloudmesh-ai-vm` Issue #116 (`cmx vm status [--cloud=CLOUD]` and `cmx vm purge [--cloud=CLOUD] [--yes]`) on branch [`Sugwu123:feature/vm-status-purge`](https://github.com/Sugwu123/cloudmesh-ai-vm/tree/feature/vm-status-purge) with 5 passing unit tests (`test_vm_status.py`, `test_vm_purge.py`) and live Multipass verification ([`issue-116-verification.txt`](week/nov12/issue-116-verification.txt)) (Post #186).

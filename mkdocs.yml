@@ -27,6 +27,8 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Install & Run: README.md
+  - Status: status.md
   - Project:
       - Progress Report: project/project.md
       - Overview: project/project-intro.md

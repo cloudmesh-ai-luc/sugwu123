@@ -97,7 +97,7 @@ python3 -m sports.cloud smoke --cloud aws --name SPORTSSTATS
 
 The check looks for a success marker, data rows, and evaluated games in the output. A command returning without an error is not enough by itself. The reviewed upstream AWS provider has driver setup and method problems that remain separate from the working SSH deployment.
 
-The integration was checked against `dev2` at `f55d7bd`. Jetstream2 uses OpenStack, and the repository already contains [Week 4 Jetstream2 management commands](assignments/week/sep24/jetstream/Makefile) and [Week 3 VM evidence](https://github.com/cloudmesh-ai-luc/sugwu123/blob/main/assignments/week/sep17/vms.md). The existing Chameleon option in the application helper comes from earlier coursework; a Jetstream2-specific cmx profile still needs configuration and recorded validation. [AWS setup](aws-setup.md) and [AWS evidence](evidence/aws-oct15.md) give more detail.
+The integration was checked against `dev2` at `f55d7bd`. Jetstream2 uses OpenStack, and the repository already contains [Week 4 Jetstream2 management commands](https://github.com/cloudmesh-ai-luc/sugwu123/tree/main/assignments/week/sep24) and [Week 3 VM evidence](https://github.com/cloudmesh-ai-luc/sugwu123/blob/main/assignments/week/sep17/vms.md). The existing Chameleon option in the application helper comes from earlier coursework; a Jetstream2-specific cmx profile still needs configuration and recorded validation. [AWS setup](aws-setup.md) and [AWS evidence](evidence/aws-oct15.md) give more detail.
 
 ## DevOps
 
@@ -165,3 +165,16 @@ OpenAI was used in the process of formatting the NBA stats. The exact model name
 - [Week 7 assignments](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/lecture/assignments/assignments/) and [project requirements](https://cloudmesh-ai.github.io/cloudmesh-ai-lecture/lecture/assignments/overview/).
 - Piazza: [third person #49](https://piazza.com/class/mt5rkdsycb31c3/post/49), [existing project and AI #88](https://piazza.com/class/mt5rkdsycb31c3/post/88), [acknowledgment #100](https://piazza.com/class/mt5rkdsycb31c3/post/100), [cost appendix #101](https://piazza.com/class/mt5rkdsycb31c3/post/101), [report format #102](https://piazza.com/class/mt5rkdsycb31c3/post/102), [AI-use presentation #111](https://piazza.com/class/mt5rkdsycb31c3/post/111), and [key checks #124](https://piazza.com/class/mt5rkdsycb31c3/post/124).
 - FiveThirtyEight: [NBA source description](https://github.com/fivethirtyeight/data/tree/master/nba-elo) and [CC BY 4.0 data license](https://github.com/fivethirtyeight/data#license).
+
+- Cloudmesh-AI Project (Gregor von Laszewski): [https://github.com/cloudmesh-ai/cloudmesh-ai-vm](https://github.com/cloudmesh-ai/cloudmesh-ai-vm)
+- Cloudmesh-AI VM Smoke Test Results: [https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results)
+
+## Appendix: Verified Results and Repository Evidence
+
+| Verification Item | Evidence Link / Command | Result |
+| :--- | :--- | :--- |
+| Unit & FastAPI Tests | `make test` | 34 tests passing |
+| One-Cloud `cmx` Smoke Tests (Multipass) | [`cloudmesh-ai-vm-results/sugwu123/smoke`](https://github.com/cloudmesh-ai/cloudmesh-ai-vm-results/tree/main/sugwu123/smoke) | Committed logs (`602c286`, `de8d798`) |
+| Cloudmesh-AI Issue #116 (`cmx vm status`/`purge`) | [`Sugwu123/cloudmesh-ai-vm:feature/vm-status-purge`](https://github.com/Sugwu123/cloudmesh-ai-vm/tree/feature/vm-status-purge) | 5 unit tests passing (`8600289`) |
+| Live Documentation Site | [MkDocs Site](https://cloudmesh-ai-luc.github.io/sugwu123/) | Clean `mkdocs build` |
+| LLMs Used (Piazza @226 / @255) | Google Gemini; Jetstream2 LLM (`gemma-4-31b-it`) via VS Code Cline | Used for planning, code review, and docs polish; all code verified via `make test` |
