@@ -12,7 +12,7 @@ test:
 	PYTHONPATH=src $(PYTHON) -m unittest discover -s src/sports/tests -v
 
 demo:
-	PYTHONPATH=src $(PYTHON) -m sports demo
+	PYTHONPATH=src $(PYTHON) -m sports demo --replace
 
 run:
 	PYTHONPATH=src $(PYTHON) -m sports serve --host 127.0.0.1 --port 8000
