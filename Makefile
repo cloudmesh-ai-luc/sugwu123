@@ -12,8 +12,7 @@ test:
 	PYTHONPATH=src $(PYTHON) -m unittest discover -s src/sports/tests -v
 
 demo:
-	PYTHONPATH=src $(PYTHON) -m sports import-nba
-	PYTHONPATH=src $(PYTHON) -m sports model-summary --team CHI --threshold 100
+	PYTHONPATH=src $(PYTHON) -m sports demo
 
 run:
 	PYTHONPATH=src $(PYTHON) -m sports serve --host 127.0.0.1 --port 8000
